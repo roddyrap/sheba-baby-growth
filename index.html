@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dollberg 2005 Growth Percentile (Male Singleton)</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="[cdn.jsdelivr.net](https://cdn.jsdelivr.net/npm/chart.js)"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>Dollberg 2005 — Male Singleton Birthweight Percentile</h1>
+
+    <form id="growthForm">
+      <label>Gestational Age (weeks):</label>
+      <input type="number" id="ga" min="24" max="44" required />
+
+      <label>Birthweight (g):</label>
+      <input type="number" id="weight" min="400" max="5000" required />
+
+      <button type="submit">Calculate Percentile</button>
+    </form>
+
+    <div id="output" class="result" style="display:none;"></div>
+
+    <h2>Percentile Chart</h2>
+    <canvas id="growthChart" height="300"></canvas>
+
+    <footer>
+      <small>
+        Based on Dollberg S et al., <em>Isr Med Assoc J 2005</em>.
+        Dataset ≈ visual approximation for male singleton births.
+      </small>
+    </footer>
+  </div>
+
+  <!-- load Chart.js first -->    
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- now run your own code -->
+  <script src="script.js"></script>
+</body>
+</html>
