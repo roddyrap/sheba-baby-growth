@@ -97,7 +97,7 @@ function drawChart(data, ga, wt){
 
   const datasets = percentileKeys.map((key,i) => ({
     label: key.replace("p","")+"th %",
-    data: data.map(d => d.weight[key]),
+    data: data.map(d => ({ x: d.ga, y: d.weight[key] })),
     borderColor: colors[i % colors.length],
     borderWidth: 1,
     fill: false,
@@ -116,7 +116,7 @@ function drawChart(data, ga, wt){
   if (chart) chart.destroy();
   chart = new Chart(ctx, {
     type: "line",
-    data: { labels, datasets },
+    data: { datasets },
     options: {
       responsive: true,
       plugins: {
@@ -127,7 +127,7 @@ function drawChart(data, ga, wt){
         legend: { position: "bottom" }
       },
       scales: {
-        x: { title: { display: true, text: "Gestational Age (weeks)" } },
+        x: { type: "linear", title: { display: true, text: "Gestational Age (weeks)" } },
         y: { title: { display: true, text: "Birthweight (g)" } }
       }
     }
