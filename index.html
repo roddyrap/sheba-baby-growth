@@ -3,23 +3,45 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Dollberg 2005 Growth Percentile (Male Singleton)</title>
+  <title>Dollberg 2005 Growth Percentile </title>
   <link rel="stylesheet" href="style.css" />
   <script src="[cdn.jsdelivr.net](https://cdn.jsdelivr.net/npm/chart.js)"></script>
 </head>
 <body>
   <div class="container">
-    <h1>Dollberg 2005 — Male Singleton Birthweight Percentile</h1>
+    <h1>Growth Percentile Calculator </h1>
 
-    <form id="growthForm">
-      <label>Gestational Age (weeks):</label>
-      <input type="number" id="ga" min="24" max="44" step="any" required />
+<form id="growthForm">
+  <label>Birth Type:</label>
+  <select id="birthType">
+    <option value="singleton">Singleton</option>
+    <option value="twin">Twin</option>
+  </select>
 
-      <label>Birthweight (g):</label>
-      <input type="number" id="weight" min="400" max="5000" required />
+  <label>Sex:</label>
+  <select id="sex">
+    <option value="male">Male</option>
+    <option value="female">Female</option>
+  </select>
 
-      <button type="submit">Calculate Percentile</button>
-    </form>
+  <!-- New weeks + days inputs -->
+  <label>Gestational Age:</label>
+<div style="display:flex;gap:6px;align-items:center;flex-wrap:nowrap;">
+  <input type="number" id="gaWeeks" min="22" max="44" step="1" required
+         placeholder="Weeks" style="width:80px;">
+  <span>weeks</span>
+  <span>+</span>
+  <input type="number" id="gaDays" min="0" max="6" step="1" required
+         placeholder="Days" style="width:70px;">
+  <span>days</span>
+</div>
+
+  <label>Birthweight (g):</label>
+  <input type="number" id="weight" min="400" max="5000" required>
+
+  <button type="submit">Calculate Percentile</button>
+</form>
+
 
     <div id="output" class="result" style="display:none;"></div>
 
@@ -29,7 +51,6 @@
     <footer>
       <small>
         Based on Dollberg S et al., <em>Isr Med Assoc J 2005</em>.
-        Dataset ≈ visual approximation for male singleton births.
       </small>
     </footer>
   </div>
